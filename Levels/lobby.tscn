@@ -105,7 +105,7 @@ target = NodePath("../Player")
 z_index = -1
 
 [node name="UpgradeStation" type="Area2D" parent="Stations" unique_id=301772729]
-position = Vector2(20, 83)
+position = Vector2(20, 89.5)
 collision_layer = 8
 script = ExtResource("3_interact")
 interaction_type = "upgrade"

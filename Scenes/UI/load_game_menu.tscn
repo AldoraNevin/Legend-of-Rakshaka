@@ -1,90 +1,11 @@
 [gd_scene format=3]
 
+[ext_resource type="Theme" path="res://Legend of Rakshaka/UI HUD/Candi/candi_theme.tres" id="candi"]
+
 [ext_resource type="FontVariation" path="res://Legend of Rakshaka/Fonts/PixelifySans/PixelifySansBold.tres" id="pixel_bold"]
 
 [ext_resource type="Script" path="res://Script/UI/load_game_menu.gd" id="script"]
 
-[ext_resource type="Texture2D" path="res://Legend of Rakshaka/UI HUD/UI panels.png" id="paper"]
-
-
-
-[sub_resource type="StyleBoxTexture" id="Paper"]
-
-texture = ExtResource("paper")
-
-region_rect = Rect2(19, 12, 174, 89)
-
-texture_margin_left = 12.0
-
-texture_margin_top = 12.0
-
-texture_margin_right = 12.0
-
-texture_margin_bottom = 12.0
-
-content_margin_left = 12.0
-
-content_margin_top = 8.0
-
-content_margin_right = 12.0
-
-content_margin_bottom = 8.0
-
-
-
-[sub_resource type="StyleBoxTexture" id="Hover"]
-
-texture = ExtResource("paper")
-
-region_rect = Rect2(253, 113, 64, 53)
-
-texture_margin_left = 10.0
-
-texture_margin_top = 10.0
-
-texture_margin_right = 10.0
-
-texture_margin_bottom = 10.0
-
-
-
-[sub_resource type="StyleBoxFlat" id="Focus"]
-
-bg_color = Color(0, 0, 0, 0)
-
-border_width_left = 2
-
-border_width_top = 2
-
-border_width_right = 2
-
-border_width_bottom = 2
-
-border_color = Color(0, 0.6, 0.6, 1)
-
-
-
-[sub_resource type="Theme" id="Theme"]
-
-default_font_size = 18
-
-Label/colors/font_color = Color(0.27, 0.17, 0.09, 1)
-
-Button/colors/font_color = Color(0.27, 0.17, 0.09, 1)
-
-Button/colors/font_hover_color = Color(0.27, 0.17, 0.09, 1)
-
-Button/colors/font_pressed_color = Color(0.27, 0.17, 0.09, 1)
-
-Button/colors/font_focus_color = Color(0.27, 0.17, 0.09, 1)
-
-Button/styles/normal = SubResource("Paper")
-
-Button/styles/hover = SubResource("Hover")
-
-Button/styles/pressed = SubResource("Hover")
-
-Button/styles/focus = SubResource("Focus")
 
 
 
@@ -98,7 +19,7 @@ anchor_bottom = 1.0
 
 script = ExtResource("script")
 
-theme = SubResource("Theme")
+theme = ExtResource("candi")
 
 
 
@@ -132,7 +53,6 @@ offset_top = -230.0
 
 offset_bottom = 230.0
 
-theme_override_styles/panel = SubResource("Paper")
 
 
 
@@ -194,6 +114,7 @@ theme_override_font_sizes/font_size = 16
 
 
 [node name="LoadButton" type="Button" parent="Panel/Slots/Checkpoint1"]
+theme_type_variation = &"RegaliaButton"
 
 custom_minimum_size = Vector2(130, 46)
 
@@ -206,6 +127,7 @@ text = "Load"
 
 
 [node name="DeleteButton" type="Button" parent="Panel/Slots/Checkpoint1"]
+theme_type_variation = &"RegaliaButton"
 visible = false
 custom_minimum_size = Vector2(80, 46)
 layout_mode = 2
@@ -237,6 +159,7 @@ theme_override_font_sizes/font_size = 16
 
 
 [node name="LoadButton" type="Button" parent="Panel/Slots/Checkpoint2"]
+theme_type_variation = &"RegaliaButton"
 
 custom_minimum_size = Vector2(130, 46)
 
@@ -249,6 +172,7 @@ text = "Load"
 
 
 [node name="DeleteButton" type="Button" parent="Panel/Slots/Checkpoint2"]
+theme_type_variation = &"RegaliaButton"
 visible = false
 custom_minimum_size = Vector2(80, 46)
 layout_mode = 2
@@ -280,6 +204,7 @@ theme_override_font_sizes/font_size = 16
 
 
 [node name="LoadButton" type="Button" parent="Panel/Slots/Checkpoint3"]
+theme_type_variation = &"RegaliaButton"
 
 custom_minimum_size = Vector2(130, 46)
 
@@ -292,6 +217,7 @@ text = "Load"
 
 
 [node name="DeleteButton" type="Button" parent="Panel/Slots/Checkpoint3"]
+theme_type_variation = &"RegaliaButton"
 visible = false
 custom_minimum_size = Vector2(80, 46)
 layout_mode = 2
@@ -319,6 +245,7 @@ theme_override_font_sizes/font_size = 15
 
 
 [node name="BackButton" type="Button" parent="Panel"]
+theme_type_variation = &"RegaliaButton"
 
 offset_left = 270.0
 

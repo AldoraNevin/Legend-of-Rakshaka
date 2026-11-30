@@ -54,7 +54,7 @@ func _sync_slash() -> void:
 	if extended_slash == null:
 		return
 	var attacking := animation in [&"Attack1", &"Attack2", &"Attack3"]
-	extended_slash.visible = attacking and player_data.has_artifact("tombak_baru_klinting")
+	extended_slash.visible = attacking
 	var red := attacking and (player_data.has_artifact("gadha_rujakpolo") or player_data.has_artifact("jimat_kalimasada") or player_data.has_artifact("golok_jakasembung") or (player_data.has_artifact("rencong_sakti") and player_data.life <= player_data.max_life * 0.3))
 	material = swing_material if red else null
 	swing_material.set_shader_parameter("crimson", red)
@@ -63,4 +63,5 @@ func _sync_slash() -> void:
 		extended_slash.texture = sprite_frames.get_frame_texture(animation, frame)
 		extended_slash.flip_h = flip_h
 		extended_slash.offset = offset
-		extended_slash.scale = Vector2(1.5, 1)
+		var reach := player_data.slash_reach_scale()
+		extended_slash.scale = Vector2(reach, reach if animation == &"Attack3" else 1.0)

@@ -15,7 +15,54 @@ var upgrade_panel: Control
 
 
 
+const VISITORS := {
+	"Anoman": [preload("res://Legend of Rakshaka/NPC/Anoman/lobby.png"), "Angin di atas pelataran tenang. Saat yang baik untuk berangkat.", 16],
+	"Arjuna": [preload("res://Legend of Rakshaka/NPC/Arjuna/lobby.png"), "Aku menghitung satu tarikan napas sebelum melepas anak panah.", 15],
+	"Gatotkaca": [preload("res://Legend of Rakshaka/NPC/Gatotkaca/lobby.png"), "Dari atas sana, menara ini tampak sekecil pelita.", 14],
+	"Puntadewa": [preload("res://Legend of Rakshaka/NPC/Puntadewa/lobby.png"), "Duduklah sejenak. Cerita perjalananmu bisa menunggu.", 16],
+	"Srikandi": [preload("res://Legend of Rakshaka/NPC/Srikandi/lobby.png"), "Dengarkan langkah lawanmu. Kadang telingamu lebih cepat dari matamu.", 15],
+	"Werkudara": [preload("res://Legend of Rakshaka/NPC/Werkudara/lobby.png"), "Aku berjaga di sini. Berangkatlah kalau kau sudah siap.", 16],
+}
+
+func _place_visitors() -> void:
+	var names := VISITORS.keys()
+	names.shuffle()
+	var spots := [-185, 285, 545, 1060, 1310, 1500]
+	spots.shuffle()
+	for index in 3:
+		var guest := preload("res://Script/Lobby/lobby_interactable.gd").new()
+		guest.title = names[index]
+		guest.description = VISITORS[guest.title][1]
+		guest.position = Vector2(spots[index], 131)
+		guest.collision_layer = 0
+		var sprite := AnimatedSprite2D.new()
+		var sheet: Texture2D = VISITORS[guest.title][0]
+		var frame_count: int = VISITORS[guest.title][2]
+		var frame_width := floori(float(sheet.get_width()) / frame_count)
+		var idle := SpriteFrames.new()
+		idle.add_animation(&"idle")
+		idle.set_animation_speed(&"idle", 8.0)
+		for i in frame_count:
+			var frame := AtlasTexture.new()
+			frame.atlas = sheet
+			frame.region = Rect2(i * frame_width, 0, frame_width, sheet.get_height())
+			idle.add_frame(&"idle", frame)
+		sprite.sprite_frames = idle
+		sprite.scale = Vector2.ONE * (44.0 / sheet.get_height())
+		sprite.position.y = -22
+		guest.add_child(sprite)
+		sprite.play(&"idle")
+		sprite.frame = randi_range(0, frame_count - 1)
+		var trigger := CollisionShape2D.new()
+		var bounds := RectangleShape2D.new()
+		bounds.size = Vector2(66, 60)
+		trigger.shape = bounds
+		trigger.position.y = -25
+		guest.add_child(trigger)
+		$Stations.add_child(guest)
+
 func _ready() -> void:
+	_place_visitors()
 	# Keep this track owned by the lobby so it stops when leaving the scene.
 	ProjectMusicController.stop()
 	preload("res://Script/Audio/game_audio.gd").configure_music($LobbyMusic, true)

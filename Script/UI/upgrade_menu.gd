@@ -1,5 +1,4 @@
 extends Control
-const ATLAS := preload("res://Legend of Rakshaka/UI HUD/Upgrade/Nusantara UI atlas in navy and gold-1.png")
 const ICONS := {
 	"max_life": preload("res://Legend of Rakshaka/UI HUD/Upgrade/UP Hp.png"),
 	"sword": preload("res://Legend of Rakshaka/UI HUD/Upgrade/UP Stat.png"),
@@ -15,16 +14,6 @@ var detail: Label
 var preview: TextureRect
 var buy: Button
 var rows: Dictionary = {}
-
-func style(rect: Rect2, margin := 12.0) -> StyleBoxTexture:
-	var texture := AtlasTexture.new()
-	texture.atlas = ATLAS
-	texture.region = rect
-	var result := StyleBoxTexture.new()
-	result.texture = texture
-	result.set_texture_margin_all(margin)
-	result.set_content_margin_all(12)
-	return result
 
 func label_at(text: String, rect: Rect2, font_size: int) -> Label:
 	var item := Label.new()
@@ -50,8 +39,9 @@ func _ready() -> void:
 	add_child(panel_background)
 	panel = Panel.new()
 	panel.size = Vector2(900, 500)
-	panel.add_theme_stylebox_override("panel", style(Rect2(8, 0, 320, 178), 28))
+
 	add_child(panel)
+	label_at("Peningkatan", Rect2(44, 26, 810, 54), 36).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	wallet = label_at("", Rect2(500, 85, 270, 85), 19)
 	wallet.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	label_at("Tingkatkan kekuatanmu di pelataran suci", Rect2(100, 85, 540, 36), 16)
@@ -60,9 +50,9 @@ func _ready() -> void:
 		var button := Button.new()
 		button.position = Vector2(34, 125 + index * 77)
 		button.size = Vector2(302, 68)
-		button.add_theme_stylebox_override("normal", style(Rect2(8, 187, 165, 40), 10))
-		button.add_theme_stylebox_override("hover", style(Rect2(180, 232, 143, 40), 10))
-		button.add_theme_stylebox_override("pressed", style(Rect2(180, 232, 143, 40), 10))
+
+
+
 		button.add_theme_font_size_override("font_size", 17)
 		button.add_theme_color_override("font_color", Color("#fff1ca"))
 		button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -75,7 +65,7 @@ func _ready() -> void:
 	var info := Panel.new()
 	info.position = Vector2(356, 125)
 	info.size = Vector2(510, 284)
-	info.add_theme_stylebox_override("panel", style(Rect2(350, 28, 358, 138), 18))
+
 	panel.add_child(info)
 	preview = TextureRect.new()
 	preview.position = Vector2(382, 144)
@@ -86,16 +76,18 @@ func _ready() -> void:
 	detail.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	buy = Button.new()
+	buy.theme_type_variation = &"RegaliaButton"
 	buy.position = Vector2(356, 430)
 	buy.size = Vector2(310, 42)
-	buy.add_theme_stylebox_override("normal", style(Rect2(278, 401, 127, 39), 10))
+
 	buy.pressed.connect(purchase)
 	panel.add_child(buy)
 	var back := Button.new()
+	back.theme_type_variation = &"RegaliaButton"
 	back.position = Vector2(682, 430)
 	back.size = Vector2(184, 42)
 	back.text = "KEMBALI"
-	back.add_theme_stylebox_override("normal", style(Rect2(12, 401, 130, 39), 10))
+
 	back.pressed.connect(hide)
 	panel.add_child(back)
 	visibility_changed.connect(_visibility_changed)
@@ -150,7 +142,7 @@ func refresh() -> void:
 		var level: int = player_data.upgrade_levels[key]
 		rows[key].text = "%s  %d/%d" % [player_data.get_upgrade_name(key), level, player_data.UPGRADE_DATA[key].max_level]
 		rows[key].icon = icon(key)
-		rows[key].modulate = Color("#7fffea") if key == selected else Color.WHITE
+		rows[key].modulate = Color("#b6d7fd") if key == selected else Color.WHITE
 	var level: int = player_data.upgrade_levels[selected]
 	var maximum: int = player_data.UPGRADE_DATA[selected].max_level
 	preview.texture = icon(selected)

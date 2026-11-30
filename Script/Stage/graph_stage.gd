@@ -85,7 +85,8 @@ func build_template_room(template: PackedScene) -> void:
 			hp_rng.seed = stage_graph[node_id].room_seed
 			for encounter in current_room.layout.encounters:
 				var enemy := preload("res://Script/Stage/Modular/enemy_catalog.gd").create(encounter.species)
-				enemy.set("max_health", hp_rng.randi_range(10, 15) + 5 * (node_id - 1))
+				var base_hp := hp_rng.randi_range(10, 15) + 5 * (node_id - 1)
+				enemy.set("max_health", roundi(base_hp * 0.68))
 				enemy.set_meta("modular_room_id", encounter.room_id)
 				enemies.add_child(enemy)
 				enemy.global_position = current_room.to_global(encounter.position)

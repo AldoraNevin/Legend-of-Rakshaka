@@ -11,6 +11,7 @@ signal closed
 var was_paused := false
 var previous_focus: Control
 var owns_pause := false
+var stage_shortcut := false
 var preview_mode := false
 @onready var enemy_page: Control = $EnemyPage
 @onready var artifact_page: Control = $ArtifactPage
@@ -27,6 +28,8 @@ func _ready() -> void:
 	_open_standalone.call_deferred()
 
 func _open_standalone() -> void:
+	if not is_inside_tree():
+		return
 	if get_tree().current_scene == self:
 		preview_mode = preview_all_when_run_alone
 		open_book(initial_tab == 1)
@@ -68,6 +71,17 @@ func _input(event: InputEvent) -> void:
 	if owns_pause and event.is_action_pressed("ui_cancel"):
 		close_book()
 		get_viewport().set_input_as_handled()
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if Engine.is_editor_hint() or not stage_shortcut or not event.is_action_pressed("open_bestiary"):
+		return
+	if owns_pause:
+		close_book()
+	elif not get_tree().paused and not RoomLoading.busy and player_data.life > 0:
+		open_book()
+	else:
+		return
+	get_viewport().set_input_as_handled()
 
 func _exit_tree() -> void:
 	if owns_pause:

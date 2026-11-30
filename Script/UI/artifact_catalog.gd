@@ -2,8 +2,8 @@ extends Control
 ## Book UI uses the master catalogue; image_path must reference a single illustration.
 signal closed
 
-const INK := Color("493322")
-const PAPER := Color("ead8b0")
+const INK := Color("203249")
+const PAPER := Color("d9d9cf")
 var entries: Array = []
 var page := 0
 var selected := 0
@@ -47,14 +47,6 @@ func _label(text: String, size: int = 16) -> Label:
 func _button(text: String) -> Button:
 	var button := Button.new()
 	button.text = text
-	button.add_theme_color_override("font_color", INK)
-	button.add_theme_color_override("font_hover_color", INK)
-	button.add_theme_color_override("font_focus_color", INK)
-	button.add_theme_color_override("font_pressed_color", INK)
-	button.add_theme_stylebox_override("normal", _style(Color("dfc695"), Color("a8814b")))
-	button.add_theme_stylebox_override("hover", _style(Color("f7e8c8"), Color("926637"), 2))
-	button.add_theme_stylebox_override("pressed", _style(Color("c9ab73"), INK, 2))
-	button.add_theme_stylebox_override("focus", _style(Color(0, 0, 0, 0), Color("835522"), 2))
 	return button
 
 func _build() -> void:
@@ -68,7 +60,7 @@ func _build() -> void:
 	cover.offset_top = 24
 	cover.offset_right = -24
 	cover.offset_bottom = -24
-	cover.add_theme_stylebox_override("panel", _style(Color("513325"), Color("b18a50"), 3))
+	cover.add_theme_stylebox_override("panel", _style(Color("17283e"), Color("7389a1"), 3))
 	add_child(cover)
 	var outer := VBoxContainer.new()
 	outer.add_theme_constant_override("separation", 10)
@@ -76,7 +68,7 @@ func _build() -> void:
 	var header := HBoxContainer.new()
 	outer.add_child(header)
 	var heading := _label("PUSAKA NUSANTARA  /  Katalog Artefak", 22)
-	heading.add_theme_color_override("font_color", Color("f5dfb3"))
+	heading.add_theme_color_override("font_color", Color("e9e5d4"))
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(heading)
 	var close := _button("Tutup  [Esc]")
@@ -90,7 +82,7 @@ func _build() -> void:
 	for i in range(2):
 		var paper := PanelContainer.new()
 		paper.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		paper.add_theme_stylebox_override("panel", _style(PAPER if i == 0 else Color("f2e4c4"), Color("ba9b65")))
+		paper.add_theme_stylebox_override("panel", _style(PAPER if i == 0 else Color("e2e1d8"), Color("95a1ac")))
 		pages.add_child(paper)
 		var column := VBoxContainer.new()
 		column.add_theme_constant_override("separation", 10)
@@ -146,7 +138,7 @@ func _build() -> void:
 	detail.add_child(description)
 	var foot := _label("Pilih pusaka untuk membaca catatannya.  |  Temukan artefak untuk membuka kisahnya.", 14)
 	foot.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	foot.add_theme_color_override("font_color", Color("e6cda0"))
+	foot.add_theme_color_override("font_color", Color("d3dee6"))
 	outer.add_child(foot)
 
 func open_book() -> void:

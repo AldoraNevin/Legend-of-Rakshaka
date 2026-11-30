@@ -93,6 +93,10 @@ func _physics_process(delta: float) -> void:
 	if player_data.life <= 0 and not is_dead:
 		start_dead()
 
+	if current_state in [PlayerStates.MOVE, PlayerStates.SWORD] and player_data.dash_learned and can_dash and Input.is_action_just_pressed("ui_dash"):
+		start_dash()
+		return
+
 	match current_state:
 		PlayerStates.MOVE:
 			movement(delta)
@@ -127,10 +131,6 @@ func movement(delta: float) -> void:
 
 	if player_data.attack_learned and Input.is_action_just_pressed("ui_sword"):
 		start_sword_attack()
-		return
-
-	if player_data.dash_learned and Input.is_action_just_pressed("ui_dash") and can_dash:
-		start_dash()
 		return
 
 	move_and_slide()
@@ -257,9 +257,19 @@ func try_jump() -> bool:
 func start_dash() -> void:
 	if not player_data.dash_learned:
 		return
-	if is_dead or is_attacking or current_state == PlayerStates.HIT or not can_dash:
+	if is_dead or current_state not in [PlayerStates.SWORD, PlayerStates.MOVE] or not can_dash:
 		return
 
+	if is_attacking:
+		is_attacking = false
+		combo_step = 0
+		next_combo_step = 1
+		combo_grace = 0.0
+		combo_queued = false
+		sword_collider.set_deferred("disabled", true)
+	input = Input.get_axis("ui_left", "ui_right")
+	if input != 0:
+		set_facing(int(sign(input)))
 	air_dash_available = false
 	dash_cooldown_left = dash_cooldown
 	is_invincible = true
@@ -331,7 +341,7 @@ func take_damage(amount: int = 10, source: Node = null, projectile := false) -> 
 func set_facing(direction: int) -> void:
 	facing = direction
 	sprite.flip_h = direction < 0
-	$sword.scale.x = direction * sword_base_scale.x * (1.5 if player_data.has_artifact("tombak_baru_klinting") else 1.0)
+	$sword.scale.x = direction * sword_base_scale.x * player_data.slash_reach_scale()
 	wall.scale.x = direction
 
 
@@ -377,6 +387,7 @@ func start_sword_attack() -> void:
 
 func play_attack(step: int) -> void:
 	shockwave_fired = false
+	sword_area.scale.y = sword_base_scale.y * (player_data.slash_reach_scale() if step == MAX_COMBO else 1.0)
 	sword_hit_targets.clear()
 	sword_collider.set_deferred("disabled", true)
 	sword_collider.position = Vector2(39, 42) if step == MAX_COMBO else Vector2(57.25, 0)

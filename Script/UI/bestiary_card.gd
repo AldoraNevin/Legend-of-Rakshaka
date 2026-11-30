@@ -22,19 +22,21 @@ func configure(entry: Dictionary, portrait: Texture2D, show_identity: bool = fal
 	var unlocked: bool = entry.get("is_unlocked", false) or show_identity
 	$Portrait.texture = portrait
 	$NameLabel.text = str(entry.get("name", "")) if unlocked else "???"
-	tooltip_text = str(entry.get("name", "")) if unlocked else "Belum ditemukan"
-	accessibility_name = tooltip_text
+	accessibility_name = str(entry.get("name", "")) if unlocked else "Belum ditemukan"
+	tooltip_text = ""
 
 
 func _ready() -> void:
 	if not boss_border:
+		theme = preload("res://Legend of Rakshaka/UI HUD/Candi/manuscript_theme.tres")
+		theme_type_variation = &"IndexCard"
+		for state in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
+			remove_theme_stylebox_override(state)
 		return
-	for state in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
-		var frame := StyleBoxFlat.new()
-		frame.draw_center = state != "focus"
-		frame.bg_color = Color("#ffad48") if state == "normal" else Color("#ffbd63")
-		frame.border_color = Color("#934312") if state == "normal" else Color("#b44c08")
-		frame.set_border_width_all(2)
-		frame.set_corner_radius_all(4)
-		add_theme_stylebox_override(state, frame)
+	var page := preload("res://Legend of Rakshaka/UI HUD/Candi/manuscript_theme.tres")
+	for state in ["normal", "hover", "pressed", "hover_pressed"]:
+		var mount := page.get_stylebox(state, "IndexCard").duplicate() as StyleBoxTexture
+		mount.modulate_color = Color("#ffc477") if state == "normal" else Color("#ffd18c")
+		add_theme_stylebox_override(state, mount)
+	add_theme_stylebox_override("focus", page.get_stylebox("focus", "IndexCard"))
 	$NameLabel.add_theme_color_override("font_color", Color("#422007"))

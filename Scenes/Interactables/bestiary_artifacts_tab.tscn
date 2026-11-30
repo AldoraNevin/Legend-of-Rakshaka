@@ -1,5 +1,11 @@
 [gd_scene format=3 uid="uid://m5xgw01j6isr"]
 
+[ext_resource type="ShaderMaterial" path="res://Legend of Rakshaka/UI HUD/Candi/moonlit_page.tres" id="moonlit"]
+
+[ext_resource type="Texture2D" path="res://Legend of Rakshaka/UI HUD/Candi/archive_seal.svg" id="archive_seal"]
+
+[ext_resource type="Theme" path="res://Legend of Rakshaka/UI HUD/Candi/manuscript_theme.tres" id="candi"]
+
 [ext_resource type="Script" uid="uid://d2nc3r32opxj7" path="res://Script/UI/bestiary_tab.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://dscnbqvk1e1ke" path="res://Legend of Rakshaka/UI HUD/bestiary icons.png" id="1_yaiuh"]
 [ext_resource type="Texture2D" uid="uid://41o7a5ngww1r" path="res://Legend of Rakshaka/UI HUD/blank book.png" id="3_tx112"]
@@ -47,32 +53,32 @@ texture_margin_bottom = 5.0
 [sub_resource type="Theme" id="Theme_ufoio"]
 default_font = ExtResource("5_tx112")
 default_font_size = 17
-Button/colors/font_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-Button/colors/font_focus_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-Button/colors/font_hover_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-Button/colors/font_hover_pressed_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-Button/colors/font_pressed_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-CheckBox/colors/font_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-CheckBox/colors/font_focus_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-CheckBox/colors/font_hover_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-CheckBox/colors/font_hover_pressed_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-CheckBox/colors/font_pressed_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-Label/colors/font_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-Label/colors/font_focus_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-Label/colors/font_hover_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-Label/colors/font_hover_pressed_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-Label/colors/font_pressed_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-LineEdit/colors/font_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-LineEdit/colors/font_focus_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-LineEdit/colors/font_hover_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-LineEdit/colors/font_hover_pressed_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
+Button/colors/font_color = Color(0.11, 0.17, 0.25, 1)
+Button/colors/font_focus_color = Color(0.11, 0.17, 0.25, 1)
+Button/colors/font_hover_color = Color(0.11, 0.17, 0.25, 1)
+Button/colors/font_hover_pressed_color = Color(0.11, 0.17, 0.25, 1)
+Button/colors/font_pressed_color = Color(0.11, 0.17, 0.25, 1)
+CheckBox/colors/font_color = Color(0.11, 0.17, 0.25, 1)
+CheckBox/colors/font_focus_color = Color(0.11, 0.17, 0.25, 1)
+CheckBox/colors/font_hover_color = Color(0.11, 0.17, 0.25, 1)
+CheckBox/colors/font_hover_pressed_color = Color(0.11, 0.17, 0.25, 1)
+CheckBox/colors/font_pressed_color = Color(0.11, 0.17, 0.25, 1)
+Label/colors/font_color = Color(0.11, 0.17, 0.25, 1)
+Label/colors/font_focus_color = Color(0.11, 0.17, 0.25, 1)
+Label/colors/font_hover_color = Color(0.11, 0.17, 0.25, 1)
+Label/colors/font_hover_pressed_color = Color(0.11, 0.17, 0.25, 1)
+Label/colors/font_pressed_color = Color(0.11, 0.17, 0.25, 1)
+LineEdit/colors/font_color = Color(0.11, 0.17, 0.25, 1)
+LineEdit/colors/font_focus_color = Color(0.11, 0.17, 0.25, 1)
+LineEdit/colors/font_hover_color = Color(0.11, 0.17, 0.25, 1)
+LineEdit/colors/font_hover_pressed_color = Color(0.11, 0.17, 0.25, 1)
 LineEdit/colors/font_placeholder_color = Color(0.54901963, 0.4509804, 0.31764707, 1)
-LineEdit/colors/font_pressed_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-OptionButton/colors/font_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-OptionButton/colors/font_focus_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-OptionButton/colors/font_hover_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-OptionButton/colors/font_hover_pressed_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
-OptionButton/colors/font_pressed_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
+LineEdit/colors/font_pressed_color = Color(0.11, 0.17, 0.25, 1)
+OptionButton/colors/font_color = Color(0.11, 0.17, 0.25, 1)
+OptionButton/colors/font_focus_color = Color(0.11, 0.17, 0.25, 1)
+OptionButton/colors/font_hover_color = Color(0.11, 0.17, 0.25, 1)
+OptionButton/colors/font_hover_pressed_color = Color(0.11, 0.17, 0.25, 1)
+OptionButton/colors/font_pressed_color = Color(0.11, 0.17, 0.25, 1)
 VScrollBar/styles/grabber = SubResource("StyleBoxTexture_nluhs")
 VScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_nluhs")
 VScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_nluhs")
@@ -460,14 +466,14 @@ grow_vertical = 2
 theme = SubResource("Theme_ufoio")
 script = ExtResource("1")
 artifact_mode = true
-locked_portrait = ExtResource("99_locked")
+locked_portrait = ExtResource("archive_seal")
 fallback_portrait = SubResource("Portrait_Fallback")
 
 [node name="DimBackground" type="ColorRect" parent="." unique_id=1211529466]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.025, 0.015, 0.01, 0.88)
+color = Color(0.02, 0.035, 0.065, 0.88)
 
 [node name="Book" type="Control" parent="." unique_id=1854639171]
 anchors_preset = 0
@@ -475,6 +481,7 @@ offset_right = 1080.0
 offset_bottom = 608.0
 
 [node name="Background" type="TextureRect" parent="Book" unique_id=2107150662]
+material = ExtResource("moonlit")
 layout_mode = 0
 offset_right = 1080.0
 offset_bottom = 608.0
@@ -494,56 +501,46 @@ text = "KATALOG MITOLOGI"
 vertical_alignment = 1
 
 [node name="EnemyTab" type="Button" parent="Book" unique_id=1968152603]
+theme_type_variation = &"Bookmark"
+theme = ExtResource("candi")
 layout_mode = 0
 offset_left = 90.0
 offset_top = 86.0
 offset_right = 298.0
 offset_bottom = 128.0
-theme_override_colors/font_pressed_color = Color(1, 0.9411765, 0.7921569, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 0.9411765, 0.7921569, 1)
 theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("TabNormal")
-theme_override_styles/pressed = SubResource("TabActive")
-theme_override_styles/hover = SubResource("TabHover")
-theme_override_styles/hover_pressed = SubResource("TabActive")
-theme_override_styles/focus = SubResource("StyleBoxFlat_cixjm")
 toggle_mode = true
 text = "MUSUH"
 
 [node name="ArtifactTab" type="Button" parent="Book" unique_id=1133507001]
+theme_type_variation = &"Bookmark"
+theme = ExtResource("candi")
 layout_mode = 0
 offset_left = 306.0
 offset_top = 86.0
 offset_right = 514.0
 offset_bottom = 128.0
-theme_override_colors/font_pressed_color = Color(1, 0.9411765, 0.7921569, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 0.9411765, 0.7921569, 1)
 theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("TabNormal")
-theme_override_styles/pressed = SubResource("TabActive")
-theme_override_styles/hover = SubResource("TabHover")
-theme_override_styles/hover_pressed = SubResource("TabActive")
-theme_override_styles/focus = SubResource("StyleBoxFlat_01cop")
 toggle_mode = true
 button_pressed = true
 text = "ARTEFAK"
 
 [node name="SearchInput" type="LineEdit" parent="Book" unique_id=748205260]
+theme = ExtResource("candi")
 layout_mode = 0
 offset_left = 90.0
 offset_top = 136.0
 offset_right = 320.0
 offset_bottom = 174.0
-theme_override_styles/normal = SubResource("StyleBoxTexture_vq0o6")
 placeholder_text = "Cari nama..."
 
 [node name="RegionFilter" type="OptionButton" parent="Book" unique_id=1187408832]
+theme = ExtResource("candi")
 layout_mode = 0
 offset_left = 330.0
 offset_top = 136.0
 offset_right = 514.0
 offset_bottom = 174.0
-theme_override_styles/normal = SubResource("StyleBoxTexture_c7ruw")
 selected = 0
 fit_to_longest_item = false
 item_count = 1
@@ -1311,16 +1308,13 @@ text = "Tidak ada catatan yang cocok."
 horizontal_alignment = 1
 
 [node name="PreviousButton" type="Button" parent="Book" unique_id=2072543424]
+theme_type_variation = &"FolioArrow"
+theme = ExtResource("candi")
 layout_mode = 0
 offset_left = 90.0
 offset_top = 522.0
 offset_right = 134.0
 offset_bottom = 560.0
-theme_override_styles/normal = SubResource("StyleBoxTexture_aqltf")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_srv6n")
-theme_override_styles/hover = SubResource("StyleBoxTexture_j46ya")
-theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_37v75")
-theme_override_styles/focus = SubResource("StyleBoxFlat_g0kip")
 disabled = true
 text = "◀"
 
@@ -1336,19 +1330,17 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="NextButton" type="Button" parent="Book" unique_id=713789227]
+theme_type_variation = &"FolioArrow"
+theme = ExtResource("candi")
 layout_mode = 0
 offset_left = 260.0
 offset_top = 522.0
 offset_right = 304.0
 offset_bottom = 560.0
-theme_override_styles/normal = SubResource("StyleBoxTexture_khq2t")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_hx4kr")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ajutk")
-theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_j0was")
-theme_override_styles/focus = SubResource("StyleBoxFlat_38rax")
 text = "▶"
 
 [node name="DiscoveredOnly" type="CheckBox" parent="Book" unique_id=970534734]
+theme = ExtResource("candi")
 layout_mode = 0
 offset_left = 324.0
 offset_top = 522.0
@@ -1368,6 +1360,8 @@ text = "15 / 15"
 horizontal_alignment = 2
 
 [node name="CloseButton" type="Button" parent="Book" unique_id=265516033]
+material = ExtResource("moonlit")
+theme = ExtResource("candi")
 layout_mode = 0
 offset_left = 956.0
 offset_top = 48.0
@@ -1383,6 +1377,7 @@ icon = SubResource("AtlasTexture_bjhll")
 expand_icon = true
 
 [node name="HeaderPanel" type="Panel" parent="Book" unique_id=1455843737]
+material = ExtResource("moonlit")
 layout_mode = 0
 offset_left = 565.0
 offset_top = 101.0
@@ -1433,41 +1428,32 @@ theme_override_font_sizes/font_size = 16
 text = "Offensive"
 
 [node name="DescriptionTab" type="Button" parent="Book" unique_id=59139889]
+theme_type_variation = &"Bookmark"
+theme = ExtResource("candi")
 layout_mode = 0
 offset_left = 565.0
 offset_top = 253.0
 offset_right = 776.0
 offset_bottom = 295.0
-theme_override_colors/font_pressed_color = Color(1, 0.9411765, 0.7921569, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 0.9411765, 0.7921569, 1)
 theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("TabNormal")
-theme_override_styles/pressed = SubResource("TabActive")
-theme_override_styles/hover = SubResource("TabHover")
-theme_override_styles/hover_pressed = SubResource("TabActive")
-theme_override_styles/focus = SubResource("StyleBoxFlat_6f7a8")
 toggle_mode = true
 button_pressed = true
 text = "DESKRIPSI"
 
 [node name="HistoryTab" type="Button" parent="Book" unique_id=1588698199]
+theme_type_variation = &"Bookmark"
+theme = ExtResource("candi")
 layout_mode = 0
 offset_left = 786.0
 offset_top = 253.0
 offset_right = 997.0
 offset_bottom = 295.0
-theme_override_colors/font_pressed_color = Color(1, 0.9411765, 0.7921569, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 0.9411765, 0.7921569, 1)
 theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("TabNormal")
-theme_override_styles/pressed = SubResource("TabActive")
-theme_override_styles/hover = SubResource("TabHover")
-theme_override_styles/hover_pressed = SubResource("TabActive")
-theme_override_styles/focus = SubResource("StyleBoxFlat_vt7ur")
 toggle_mode = true
 text = "SEJARAH"
 
 [node name="DetailPanel" type="Panel" parent="Book" unique_id=515587965]
+material = ExtResource("moonlit")
 layout_mode = 0
 offset_left = 565.0
 offset_top = 301.0
@@ -1481,7 +1467,7 @@ offset_left = 583.0
 offset_top = 319.0
 offset_right = 979.0
 offset_bottom = 512.0
-theme_override_colors/default_color = Color(0.27450982, 0.16862746, 0.08627451, 1)
+theme_override_colors/default_color = Color(0.11, 0.17, 0.25, 1)
 theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
 text = "Leak menjaga jarak dan menyerang dengan proyektil sihir gelap.

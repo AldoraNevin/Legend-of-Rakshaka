@@ -102,6 +102,8 @@ func update_state() -> void:
 		is_chasing = player_in_detection
 	else:
 		is_chasing = abs(player.global_position.x - global_position.x) <= patrol_distance
+	if is_chasing:
+		player_data.encounter_enemy("Kuntilanak")
 
 
 func patrol() -> void:

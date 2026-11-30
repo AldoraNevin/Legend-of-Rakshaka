@@ -14,6 +14,13 @@ func _ready() -> void:
 	$heart.hide()
 	health_hud = HEALTH_HUD.instantiate()
 	add_child(health_hud)
+	if get_parent().has_method("travel_to_room"):
+		var overlay := CanvasLayer.new()
+		overlay.layer = 105
+		add_child(overlay)
+		var book := preload("res://Scenes/Interactables/bestiary_catalog.tscn").instantiate()
+		book.stage_shortcut = true
+		overlay.add_child(book)
 	frame_art = health_hud.get_node("Frame").texture
 	fill_art = health_hud.get_node("HealthBar").texture_progress
 	add_child(preload("res://Script/UI/healing_skill_hud.gd").new())

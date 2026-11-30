@@ -18,6 +18,8 @@ const SKY = preload("res://Legend of Rakshaka/Environment/Tileset/lobby/layer 1.
 const FOREST = preload("res://Legend of Rakshaka/Environment/Tileset/lobby/layer 2.png")
 const TEMPLE = preload("res://Legend of Rakshaka/Environment/Tileset/lobby/layer 3.png")
 const TREES = preload("res://Legend of Rakshaka/Environment/Tileset/lobby/layer 4.png")
+## The mist at the foot of the temple begins above the opaque paving.
+const TEMPLE_DROP_PX := 46.0
 const COURTYARD = preload("res://Legend of Rakshaka/Environment/Tileset/lobby/Copy of Lotus Courtyard With Turquoise Spirit Gate-6.png")
 
 func _process(_delta: float) -> void:
@@ -51,6 +53,8 @@ func _draw() -> void:
 	for i in range(textures.size()):
 		var offset := Vector2(clampf(travel.x * depths[i], -32.0, 32.0),
 			clampf(travel.y * depths[i] * 0.25, -8.0, 8.0))
+		if textures[i] == TEMPLE:
+			offset.y += TEMPLE_DROP_PX * factor * background_scale
 		draw_texture_rect(textures[i], Rect2(background_origin + offset, background_size), false)
 	draw_texture_rect(COURTYARD, art_rect, false)
 
@@ -73,6 +77,8 @@ func _draw_long_courtyard() -> void:
 		var anchor := Vector2(left_edge + (center_x - left_edge) * (1.0 - float(motion[i])), floor_y - 320 * art_scale)
 		if scenery:
 			anchor += background_offset
+		if textures[i] == TEMPLE:
+			anchor.y += TEMPLE_DROP_PX * art_scale
 		var first := floori((center_x - half_view - anchor.x) / panel.x)
 		var last := floori((center_x + half_view - anchor.x) / panel.x)
 		for col in range(first, last + 1):

@@ -112,6 +112,7 @@ func update_detection() -> void:
 	if state == State.PATROL:
 		if absf(offset.x) <= detect_distance \
 				and absf(offset.y) <= detect_height:
+			player_data.encounter_enemy(enemy_name)
 			state = State.CHASE
 	else:
 		if absf(offset.x) > lose_distance \

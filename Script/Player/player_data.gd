@@ -35,6 +35,7 @@ static var skill_recharge_left := 0.0
 static var skill_interval_left := 0.0
 
 static var unlocked_skill: Array = []
+static var defeated_enemies: Array = []
 static var discovered_enemies: Array = []
 static var active_artifacts: Array = []
 static var discovered_artifacts: Array = []
@@ -91,6 +92,7 @@ static func save_to_json() -> bool:
 		"upgrade_levels": upgrade_levels.duplicate(true),
 		"upgrade_version": UPGRADE_VERSION, "healing_skill": capture_healing_skill(),
 		"unlocked_skill": unlocked_skill.duplicate(true),
+		"defeated_enemies": defeated_enemies.duplicate(),
 		"discovered_enemies": discovered_enemies.duplicate(true),
 		"discovered_artifacts": discovered_artifacts.duplicate(true),
 		"active_artifacts": active_artifacts.duplicate(),
@@ -205,6 +207,8 @@ static func _apply_loaded_dict(data: Dictionary) -> void:
 	var loaded_enemies = data.get("discovered_enemies", [])
 	if typeof(loaded_enemies) == TYPE_ARRAY:
 		discovered_enemies = loaded_enemies
+	var defeated = data.get("defeated_enemies", discovered_enemies)
+	defeated_enemies = defeated.duplicate() if defeated is Array else []
 
 	var loaded_artifacts = data.get("discovered_artifacts", [])
 	if typeof(loaded_artifacts) == TYPE_ARRAY:
@@ -305,8 +309,19 @@ static func update_bestiary(entity_id: String) -> void:
 	save_to_json()
 
 
+static func slash_reach_scale() -> float:
+	return 1.8 if has_artifact("tombak_baru_klinting") else 1.35
+
+
+static func encounter_enemy(enemy_name: String) -> void:
+	if not enemy_name.is_empty() and enemy_name not in discovered_enemies:
+		update_bestiary(enemy_name)
+
+
 static func discover_enemy(enemy_name: String) -> void:
-	update_bestiary(enemy_name)
+	if enemy_name not in defeated_enemies:
+		defeated_enemies.append(enemy_name)
+		update_bestiary(enemy_name)
 
 
 static func discover_artifact(artifact_name: String) -> void:
@@ -431,6 +446,7 @@ static func reset_progress() -> void:
 	for key in upgrade_levels:
 		upgrade_levels[key] = 0
 	unlocked_skill = []
+	defeated_enemies = []
 	discovered_enemies = []
 	discovered_artifacts = []
 	active_artifacts = []

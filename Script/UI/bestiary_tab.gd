@@ -77,6 +77,8 @@ func _ready() -> void:
 	_initialize_content.call_deferred()
 
 func _initialize_content() -> void:
+	if not is_inside_tree():
+		return
 	if get_tree().current_scene == self:
 		refresh_entries(preview_all_when_run_alone)
 	elif entries.size() > 0 and filtered.is_empty():
@@ -223,9 +225,12 @@ func _select(entry: Dictionary) -> void:
 		title_label.text = "CATATAN KOSONG"
 	portrait.texture = _portrait(entry) if not entry.is_empty() else null
 	region_label.text = str(entry.get("region", "Nusantara")) if unlocked else "Wilayah belum diketahui"
-	region_label.tooltip_text = region_label.text
+	region_label.tooltip_text = region_label.text if unlocked else ""
 	var category: String = entry.get("category", "")
 	category_label.text = {"Melee": "Jarak dekat", "Ranged": "Jarak jauh"}.get(category, category) if unlocked else "???"
+	if unlocked and not artifact_mode:
+		var defeated: bool = entry.name in player_data.defeated_enemies or entry.entity_id in player_data.defeated_enemies
+		category_label.text += " · " + ("Dikalahkan" if defeated else "Ditemui")
 	_set_detail(false)
 
 func _set_detail(value: bool) -> void:
@@ -236,14 +241,14 @@ func _set_detail(value: bool) -> void:
 	if selected.is_empty():
 		details.add_text("Tidak ada catatan yang cocok. Ubah pencarian atau filter wilayah.")
 	elif not selected.get("is_unlocked", false):
-		details.add_text("Catatan ini masih terkunci.\n\n" + ("Temukan artefak dalam perjalanan untuk membuka kisahnya." if artifact_mode else "Kalahkan musuh dalam perjalanan untuk membuka catatan mitologinya."))
+		details.add_text("Catatan ini masih terkunci.\n\n" + ("Temukan artefak dalam perjalanan untuk membuka kisahnya." if artifact_mode else "Temui musuh dalam perjalanan untuk membuka catatan mitologinya."))
 	elif value:
 		details.add_text(str(selected.get("history", selected.get("lore_text", "Catatan sejarah belum tersedia."))))
 	else:
 		details.add_text(str(selected.get("description", selected.get("lore_text", ""))))
 		for field in ["attack_pattern", "tactics"]:
 			if not str(selected.get(field, "")).is_empty():
-				details.push_color(Color("006267"))
+				details.push_color(Color("2c4c70"))
 				details.add_text("\n\n" + ("POLA SERANG" if field == "attack_pattern" else "TAKTIK") + "\n")
 				details.pop()
 				details.add_text(str(selected[field]))

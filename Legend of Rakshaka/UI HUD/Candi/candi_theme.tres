@@ -1,0 +1,212 @@
+[gd_resource type="Theme" format=3 uid="uid://t45s650rte1y"]
+
+[ext_resource type="Texture2D" uid="uid://bl3h4l1y62b21" path="res://Legend of Rakshaka/UI HUD/Candi/sukma_knob.svg" id="knob"]
+[ext_resource type="Texture2D" uid="uid://dj5kkpmxoumpf" path="res://Legend of Rakshaka/UI HUD/Candi/manuscript_case.png" id="panel"]
+[ext_resource type="Texture2D" uid="uid://byvjo5i67qmjf" path="res://Legend of Rakshaka/UI HUD/Candi/steel_plate.png" id="plate"]
+[ext_resource type="Texture2D" uid="uid://hgltiov11p3r" path="res://Legend of Rakshaka/UI HUD/buttons_mainmenu/Salinan button_main menu1.png" id="title_sprite_1"]
+[ext_resource type="Texture2D" uid="uid://c7ti3imth8ptp" path="res://Legend of Rakshaka/UI HUD/buttons_mainmenu/Salinan button_main menu2.png" id="title_sprite_2"]
+[ext_resource type="Texture2D" uid="uid://dxi35lou8gpee" path="res://Legend of Rakshaka/UI HUD/buttons_mainmenu/Salinan button_main menu3.png" id="title_sprite_3"]
+[ext_resource type="Texture2D" uid="uid://c5uywd3wq8x7q" path="res://Legend of Rakshaka/UI HUD/buttons_mainmenu/Salinan button_main menu4.png" id="title_sprite_4"]
+
+[sub_resource type="StyleBoxTexture" id="box_panel"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+texture = ExtResource("panel")
+texture_margin_left = 46.0
+texture_margin_top = 35.0
+texture_margin_right = 46.0
+texture_margin_bottom = 35.0
+
+[sub_resource type="StyleBoxTexture" id="box_off"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+texture = ExtResource("plate")
+texture_margin_left = 20.0
+texture_margin_top = 8.0
+texture_margin_right = 20.0
+texture_margin_bottom = 8.0
+modulate_color = Color(0.57, 0.61, 0.66, 1)
+
+[sub_resource type="StyleBoxFlat" id="box_focus"]
+bg_color = Color(0.96, 0.79, 0.43, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.59, 0.7, 0.8, 1)
+
+[sub_resource type="StyleBoxTexture" id="box_lit"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+texture = ExtResource("plate")
+texture_margin_left = 20.0
+texture_margin_top = 8.0
+texture_margin_right = 20.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="box_rest"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+texture = ExtResource("plate")
+texture_margin_left = 20.0
+texture_margin_top = 8.0
+texture_margin_right = 20.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="box_down"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+texture = ExtResource("plate")
+texture_margin_left = 20.0
+texture_margin_top = 8.0
+texture_margin_right = 20.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="box_jade"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.3, 0.5, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="box_rail"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.065, 0.105, 0.18, 1)
+
+[sub_resource type="StyleBoxTexture" id="title_disabled"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+texture = ExtResource("title_sprite_4")
+texture_margin_left = 21.0
+texture_margin_top = 10.0
+texture_margin_right = 21.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="title_focus"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+texture = ExtResource("title_sprite_2")
+texture_margin_left = 21.0
+texture_margin_top = 10.0
+texture_margin_right = 21.0
+texture_margin_bottom = 12.0
+draw_center = false
+
+[sub_resource type="StyleBoxTexture" id="title_hover"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+texture = ExtResource("title_sprite_2")
+texture_margin_left = 21.0
+texture_margin_top = 10.0
+texture_margin_right = 21.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="title_normal"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+texture = ExtResource("title_sprite_1")
+texture_margin_left = 21.0
+texture_margin_top = 10.0
+texture_margin_right = 21.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="title_pressed"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+texture = ExtResource("title_sprite_3")
+texture_margin_left = 21.0
+texture_margin_top = 10.0
+texture_margin_right = 21.0
+texture_margin_bottom = 12.0
+
+[resource]
+AcceptDialog/styles/panel = SubResource("box_panel")
+Button/colors/font_color = Color(0.93, 0.95, 0.98, 1)
+Button/colors/font_focus_color = Color(0.93, 0.95, 0.98, 1)
+Button/colors/font_hover_color = Color(0.93, 0.95, 0.98, 1)
+Button/colors/font_pressed_color = Color(0.93, 0.95, 0.98, 1)
+Button/styles/disabled = SubResource("box_off")
+Button/styles/focus = SubResource("box_focus")
+Button/styles/hover = SubResource("box_lit")
+Button/styles/hover_pressed = SubResource("box_lit")
+Button/styles/normal = SubResource("box_rest")
+Button/styles/pressed = SubResource("box_down")
+HSlider/icons/grabber = ExtResource("knob")
+HSlider/icons/grabber_highlight = ExtResource("knob")
+HSlider/styles/grabber_area = SubResource("box_jade")
+HSlider/styles/grabber_area_highlight = SubResource("box_jade")
+HSlider/styles/slider = SubResource("box_rail")
+LineEdit/styles/focus = SubResource("box_focus")
+LineEdit/styles/normal = SubResource("box_rail")
+LineEdit/styles/read_only = SubResource("box_rail")
+MenuButton/colors/font_color = Color(0.93, 0.95, 0.98, 1)
+MenuButton/colors/font_focus_color = Color(0.93, 0.95, 0.98, 1)
+MenuButton/colors/font_hover_color = Color(0.93, 0.95, 0.98, 1)
+MenuButton/colors/font_pressed_color = Color(0.93, 0.95, 0.98, 1)
+MenuButton/styles/disabled = SubResource("box_off")
+MenuButton/styles/focus = SubResource("box_focus")
+MenuButton/styles/hover = SubResource("box_lit")
+MenuButton/styles/hover_pressed = SubResource("box_lit")
+MenuButton/styles/normal = SubResource("box_rest")
+MenuButton/styles/pressed = SubResource("box_down")
+OptionButton/colors/font_color = Color(0.93, 0.95, 0.98, 1)
+OptionButton/colors/font_focus_color = Color(0.93, 0.95, 0.98, 1)
+OptionButton/colors/font_hover_color = Color(0.93, 0.95, 0.98, 1)
+OptionButton/colors/font_pressed_color = Color(0.93, 0.95, 0.98, 1)
+OptionButton/styles/disabled = SubResource("box_off")
+OptionButton/styles/focus = SubResource("box_focus")
+OptionButton/styles/hover = SubResource("box_lit")
+OptionButton/styles/hover_pressed = SubResource("box_lit")
+OptionButton/styles/normal = SubResource("box_rest")
+OptionButton/styles/pressed = SubResource("box_down")
+Panel/styles/panel = SubResource("box_panel")
+PanelContainer/styles/panel = SubResource("box_panel")
+PopupMenu/styles/hover = SubResource("box_lit")
+PopupMenu/styles/panel = SubResource("box_panel")
+PopupPanel/styles/panel = SubResource("box_panel")
+RegaliaButton/base_type = &"Button"
+RegaliaButton/styles/disabled = SubResource("box_off")
+RegaliaButton/styles/focus = SubResource("box_focus")
+RegaliaButton/styles/hover = SubResource("box_lit")
+RegaliaButton/styles/hover_pressed = SubResource("box_lit")
+RegaliaButton/styles/normal = SubResource("box_rest")
+RegaliaButton/styles/pressed = SubResource("box_down")
+TabBar/styles/tab_disabled = SubResource("box_off")
+TabBar/styles/tab_focus = SubResource("box_focus")
+TabBar/styles/tab_hovered = SubResource("box_lit")
+TabBar/styles/tab_selected = SubResource("box_lit")
+TabBar/styles/tab_unselected = SubResource("box_rest")
+TabContainer/styles/panel = SubResource("box_rail")
+TabContainer/styles/tab_disabled = SubResource("box_off")
+TabContainer/styles/tab_focus = SubResource("box_focus")
+TabContainer/styles/tab_hovered = SubResource("box_lit")
+TabContainer/styles/tab_selected = SubResource("box_lit")
+TabContainer/styles/tab_unselected = SubResource("box_rest")
+TitleButton/base_type = &"Button"
+TitleButton/styles/disabled = SubResource("title_disabled")
+TitleButton/styles/focus = SubResource("title_focus")
+TitleButton/styles/hover = SubResource("title_hover")
+TitleButton/styles/normal = SubResource("title_normal")
+TitleButton/styles/pressed = SubResource("title_pressed")
+TooltipLabel/colors/font_color = Color(1, 0.94, 0.82, 1)
+TooltipPanel/styles/panel = SubResource("box_rail")

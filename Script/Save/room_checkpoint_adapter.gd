@@ -136,6 +136,7 @@ static func capture_player() -> Dictionary:
 	return {"tutorial_completed": player_data.tutorial_completed, "attack_learned": player_data.attack_learned, "dash_learned": player_data.dash_learned, "fatal_shield_used": player_data.fatal_shield_used, "health_version": player_data.HEALTH_VERSION, "coin": player_data.coin, "life": maxi(1, player_data.life),
 		"max_life": player_data.max_life, "upgrades": player_data.upgrade_levels.duplicate(true), "upgrade_version": player_data.UPGRADE_VERSION, "healing_skill": player_data.capture_healing_skill(),
 		"skills": player_data.unlocked_skill.duplicate(true),
+		"defeated_enemies": player_data.defeated_enemies.duplicate(),
 		"enemies": player_data.discovered_enemies.duplicate(true),
 		"active_artifacts": player_data.active_artifacts.duplicate(),
 		"artifacts": player_data.discovered_artifacts.duplicate(true)}
@@ -208,6 +209,8 @@ static func player_error(p: Dictionary) -> String:
 				return "Data cooldown skill tidak valid."
 		if p.healing_skill.charges > 1 + int(p.upgrades.get("skill_charge", 0)) or p.healing_skill.charges != floor(p.healing_skill.charges) or p.healing_skill.recharge_left > 30 or p.healing_skill.interval_left > 3:
 			return "Data charge skill di luar batas."
+	if p.has("defeated_enemies") and not p.defeated_enemies is Array:
+		return "Data musuh yang dikalahkan tidak valid."
 	for key in ["skills", "enemies", "artifacts"]:
 		if not p.get(key) is Array:
 			return "Data koleksi tidak valid."
@@ -225,5 +228,6 @@ static func restore_player(data: Dictionary) -> void:
 	player_data.restore_healing_skill(p.get("healing_skill", {}))
 	player_data.unlocked_skill = p.skills.duplicate()
 	player_data.discovered_enemies = p.enemies.duplicate()
+	player_data.defeated_enemies = p.get("defeated_enemies", p.enemies).duplicate()
 	player_data.discovered_artifacts = p.artifacts.duplicate()
 	player_data.sync_bestiary_status()

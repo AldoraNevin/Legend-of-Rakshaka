@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" path="res://Legend of Rakshaka/boss/nyi roro kidul/Nyi Roro Kidul Tidal Wall atk.png" id="4_w3cuq"]
 [ext_resource type="Texture2D" path="res://Legend of Rakshaka/boss/nyi roro kidul/Nyi Roro Kidul Watercasting vortex.png" id="5_o771j"]
 
+[ext_resource type="Texture2D" path="res://Legend of Rakshaka/boss/nyi roro kidul/death_inbetweens.png" id="death_between"]
+
 [ext_resource type="Script" path="res://Script/Enemies/nyi_roro_kidul.gd" id="boss_script"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jwtlu"]
@@ -389,6 +391,402 @@ region = Rect2(4760, 0, 280, 280)
 atlas = ExtResource("5_o771j")
 region = Rect2(5040, 0, 280, 280)
 
+[sub_resource type="AtlasTexture" id="DeathBetween_0_0"]
+atlas = ExtResource("death_between")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_0_1"]
+atlas = ExtResource("death_between")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_0_2"]
+atlas = ExtResource("death_between")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_0_3"]
+atlas = ExtResource("death_between")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_0_4"]
+atlas = ExtResource("death_between")
+region = Rect2(1024, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_0_5"]
+atlas = ExtResource("death_between")
+region = Rect2(1280, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_0_6"]
+atlas = ExtResource("death_between")
+region = Rect2(1536, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_0_7"]
+atlas = ExtResource("death_between")
+region = Rect2(1792, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_0_8"]
+atlas = ExtResource("death_between")
+region = Rect2(2048, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_1_0"]
+atlas = ExtResource("death_between")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_1_1"]
+atlas = ExtResource("death_between")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_1_2"]
+atlas = ExtResource("death_between")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_1_3"]
+atlas = ExtResource("death_between")
+region = Rect2(768, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_1_4"]
+atlas = ExtResource("death_between")
+region = Rect2(1024, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_1_5"]
+atlas = ExtResource("death_between")
+region = Rect2(1280, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_1_6"]
+atlas = ExtResource("death_between")
+region = Rect2(1536, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_1_7"]
+atlas = ExtResource("death_between")
+region = Rect2(1792, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_1_8"]
+atlas = ExtResource("death_between")
+region = Rect2(2048, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_2_0"]
+atlas = ExtResource("death_between")
+region = Rect2(0, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_2_1"]
+atlas = ExtResource("death_between")
+region = Rect2(256, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_2_2"]
+atlas = ExtResource("death_between")
+region = Rect2(512, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_2_3"]
+atlas = ExtResource("death_between")
+region = Rect2(768, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_2_4"]
+atlas = ExtResource("death_between")
+region = Rect2(1024, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_2_5"]
+atlas = ExtResource("death_between")
+region = Rect2(1280, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_2_6"]
+atlas = ExtResource("death_between")
+region = Rect2(1536, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_2_7"]
+atlas = ExtResource("death_between")
+region = Rect2(1792, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_2_8"]
+atlas = ExtResource("death_between")
+region = Rect2(2048, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_3_0"]
+atlas = ExtResource("death_between")
+region = Rect2(0, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_3_1"]
+atlas = ExtResource("death_between")
+region = Rect2(256, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_3_2"]
+atlas = ExtResource("death_between")
+region = Rect2(512, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_3_3"]
+atlas = ExtResource("death_between")
+region = Rect2(768, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_3_4"]
+atlas = ExtResource("death_between")
+region = Rect2(1024, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_3_5"]
+atlas = ExtResource("death_between")
+region = Rect2(1280, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_3_6"]
+atlas = ExtResource("death_between")
+region = Rect2(1536, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_3_7"]
+atlas = ExtResource("death_between")
+region = Rect2(1792, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_3_8"]
+atlas = ExtResource("death_between")
+region = Rect2(2048, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_4_0"]
+atlas = ExtResource("death_between")
+region = Rect2(0, 1024, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_4_1"]
+atlas = ExtResource("death_between")
+region = Rect2(256, 1024, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_4_2"]
+atlas = ExtResource("death_between")
+region = Rect2(512, 1024, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_4_3"]
+atlas = ExtResource("death_between")
+region = Rect2(768, 1024, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_4_4"]
+atlas = ExtResource("death_between")
+region = Rect2(1024, 1024, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_4_5"]
+atlas = ExtResource("death_between")
+region = Rect2(1280, 1024, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_4_6"]
+atlas = ExtResource("death_between")
+region = Rect2(1536, 1024, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_4_7"]
+atlas = ExtResource("death_between")
+region = Rect2(1792, 1024, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_4_8"]
+atlas = ExtResource("death_between")
+region = Rect2(2048, 1024, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_5_0"]
+atlas = ExtResource("death_between")
+region = Rect2(0, 1280, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_5_1"]
+atlas = ExtResource("death_between")
+region = Rect2(256, 1280, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_5_2"]
+atlas = ExtResource("death_between")
+region = Rect2(512, 1280, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_5_3"]
+atlas = ExtResource("death_between")
+region = Rect2(768, 1280, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_5_4"]
+atlas = ExtResource("death_between")
+region = Rect2(1024, 1280, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_5_5"]
+atlas = ExtResource("death_between")
+region = Rect2(1280, 1280, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_5_6"]
+atlas = ExtResource("death_between")
+region = Rect2(1536, 1280, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_5_7"]
+atlas = ExtResource("death_between")
+region = Rect2(1792, 1280, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_5_8"]
+atlas = ExtResource("death_between")
+region = Rect2(2048, 1280, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_6_0"]
+atlas = ExtResource("death_between")
+region = Rect2(0, 1536, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_6_1"]
+atlas = ExtResource("death_between")
+region = Rect2(256, 1536, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_6_2"]
+atlas = ExtResource("death_between")
+region = Rect2(512, 1536, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_6_3"]
+atlas = ExtResource("death_between")
+region = Rect2(768, 1536, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_6_4"]
+atlas = ExtResource("death_between")
+region = Rect2(1024, 1536, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_6_5"]
+atlas = ExtResource("death_between")
+region = Rect2(1280, 1536, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_6_6"]
+atlas = ExtResource("death_between")
+region = Rect2(1536, 1536, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_6_7"]
+atlas = ExtResource("death_between")
+region = Rect2(1792, 1536, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_6_8"]
+atlas = ExtResource("death_between")
+region = Rect2(2048, 1536, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_7_0"]
+atlas = ExtResource("death_between")
+region = Rect2(0, 1792, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_7_1"]
+atlas = ExtResource("death_between")
+region = Rect2(256, 1792, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_7_2"]
+atlas = ExtResource("death_between")
+region = Rect2(512, 1792, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_7_3"]
+atlas = ExtResource("death_between")
+region = Rect2(768, 1792, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_7_4"]
+atlas = ExtResource("death_between")
+region = Rect2(1024, 1792, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_7_5"]
+atlas = ExtResource("death_between")
+region = Rect2(1280, 1792, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_7_6"]
+atlas = ExtResource("death_between")
+region = Rect2(1536, 1792, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_7_7"]
+atlas = ExtResource("death_between")
+region = Rect2(1792, 1792, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_7_8"]
+atlas = ExtResource("death_between")
+region = Rect2(2048, 1792, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_8_0"]
+atlas = ExtResource("death_between")
+region = Rect2(0, 2048, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_8_1"]
+atlas = ExtResource("death_between")
+region = Rect2(256, 2048, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_8_2"]
+atlas = ExtResource("death_between")
+region = Rect2(512, 2048, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_8_3"]
+atlas = ExtResource("death_between")
+region = Rect2(768, 2048, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_8_4"]
+atlas = ExtResource("death_between")
+region = Rect2(1024, 2048, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_8_5"]
+atlas = ExtResource("death_between")
+region = Rect2(1280, 2048, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_8_6"]
+atlas = ExtResource("death_between")
+region = Rect2(1536, 2048, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_8_7"]
+atlas = ExtResource("death_between")
+region = Rect2(1792, 2048, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_8_8"]
+atlas = ExtResource("death_between")
+region = Rect2(2048, 2048, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_9_0"]
+atlas = ExtResource("death_between")
+region = Rect2(0, 2304, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_9_1"]
+atlas = ExtResource("death_between")
+region = Rect2(256, 2304, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_9_2"]
+atlas = ExtResource("death_between")
+region = Rect2(512, 2304, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_9_3"]
+atlas = ExtResource("death_between")
+region = Rect2(768, 2304, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_9_4"]
+atlas = ExtResource("death_between")
+region = Rect2(1024, 2304, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_9_5"]
+atlas = ExtResource("death_between")
+region = Rect2(1280, 2304, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_9_6"]
+atlas = ExtResource("death_between")
+region = Rect2(1536, 2304, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_9_7"]
+atlas = ExtResource("death_between")
+region = Rect2(1792, 2304, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_9_8"]
+atlas = ExtResource("death_between")
+region = Rect2(2048, 2304, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_10_0"]
+atlas = ExtResource("death_between")
+region = Rect2(0, 2560, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_10_1"]
+atlas = ExtResource("death_between")
+region = Rect2(256, 2560, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_10_2"]
+atlas = ExtResource("death_between")
+region = Rect2(512, 2560, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_10_3"]
+atlas = ExtResource("death_between")
+region = Rect2(768, 2560, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_10_4"]
+atlas = ExtResource("death_between")
+region = Rect2(1024, 2560, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_10_5"]
+atlas = ExtResource("death_between")
+region = Rect2(1280, 2560, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_10_6"]
+atlas = ExtResource("death_between")
+region = Rect2(1536, 2560, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_10_7"]
+atlas = ExtResource("death_between")
+region = Rect2(1792, 2560, 256, 256)
+
+[sub_resource type="AtlasTexture" id="DeathBetween_10_8"]
+atlas = ExtResource("death_between")
+region = Rect2(2048, 2560, 256, 256)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_h8u65"]
 animations = [{
 "frames": [{
@@ -396,34 +794,331 @@ animations = [{
 "texture": SubResource("AtlasTexture_jwtlu")
 }, {
 "duration": 1.0,
+"texture": SubResource("DeathBetween_0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_0_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_0_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_0_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_0_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_0_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_0_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_0_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_0_8")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_sw13a")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_1_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_1_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_1_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_1_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_1_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_1_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_1_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_1_8")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ysccv")
 }, {
 "duration": 1.0,
+"texture": SubResource("DeathBetween_2_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_2_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_2_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_2_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_2_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_2_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_2_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_2_8")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_0jfgo")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_3_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_3_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_3_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_3_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_3_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_3_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_3_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_3_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_3_8")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tq1sn")
 }, {
 "duration": 1.0,
+"texture": SubResource("DeathBetween_4_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_4_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_4_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_4_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_4_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_4_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_4_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_4_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_4_8")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_e2poh")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_5_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_5_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_5_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_5_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_5_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_5_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_5_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_5_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_5_8")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kiuou")
 }, {
 "duration": 1.0,
+"texture": SubResource("DeathBetween_6_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_6_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_6_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_6_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_6_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_6_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_6_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_6_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_6_8")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_d7hx1")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_7_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_7_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_7_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_7_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_7_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_7_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_7_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_7_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_7_8")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_k88ts")
 }, {
 "duration": 1.0,
+"texture": SubResource("DeathBetween_8_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_8_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_8_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_8_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_8_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_8_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_8_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_8_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_8_8")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_m63qm")
 }, {
 "duration": 1.0,
+"texture": SubResource("DeathBetween_9_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_9_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_9_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_9_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_9_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_9_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_9_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_9_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_9_8")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_tjfrf")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_10_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_10_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_10_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_10_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_10_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_10_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_10_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_10_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("DeathBetween_10_8")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vbb8s")

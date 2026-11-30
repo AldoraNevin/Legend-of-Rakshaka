@@ -1,7 +1,7 @@
 extends CharacterBody2D
 ## Scene-owned boss: the stage tracks its lifetime to unlock the exit.
-@export var max_health := 1000
-@export var damage := 48
+@export var max_health := 680
+@export var damage := 30
 @export var attack_cooldown := 2.0
 @export var gravity := 1000.0
 const CASTS := [&"RainSpear", &"TidalWall", &"WaterCastingFortex"]
@@ -59,6 +59,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	if not is_instance_valid(player):
 		player = get_tree().get_first_node_in_group("player") as Node2D
+		if is_instance_valid(player):
+			player_data.encounter_enemy("Nyi Roro Kidul")
 	if not is_instance_valid(player):
 		return
 	if rain_left > 0:
@@ -144,7 +146,7 @@ func take_damage(amount: float) -> void:
 		var victor := get_tree().get_first_node_in_group("player")
 		if victor != null and victor.has_method("on_boss_victory"):
 			victor.on_boss_victory(self)
-		player_data.discover_enemy("nyi_roro_kidul")
+		player_data.discover_enemy("Nyi Roro Kidul")
 		$Hurtbox.set_deferred("monitorable", false)
 		_play_defeat()
 	elif not casting and not countering:
